@@ -1,0 +1,1117 @@
+# This file was generated. Do not edit manually.
+
+schema {
+    query: Query
+    mutation: Mutation
+    subscription: Subscription
+}
+
+type Comment {
+    _id: ID!
+    createdAt: DateTime!
+    message: String!
+    updatedAt: DateTime!
+    user: IComUser!
+}
+
+type CommentResponse {
+    _id: ID
+    createdAt: DateTime
+    likes: Int
+    message: String
+    unlikes: Int
+    updatedAt: DateTime
+    userId: ID
+    username: String
+    videoId: ID
+}
+
+type CoupleResponse {
+    coupledAt: DateTime
+    createdAt: DateTime
+    housemate1: ID
+    housemate1Details: IHousemateResponse
+    housemate2: ID
+    housemate2Details: IHousemateResponse
+    status: String
+    uncoupledAt: DateTime
+    updatedAt: DateTime
+    vote: Int
+}
+
+type GameResultResponse {
+    data: GameWinner
+    error: String
+    message: String
+}
+
+type GameWinner {
+    answer: String
+    datePlayed: String
+    questionId: ID
+    seasonId: ID
+    status: String
+    userId: ID
+}
+
+type Housemate {
+    statuses: JSON
+    title: String
+    totalHousemate: Int
+}
+
+type HousemateStatus {
+    count: Int
+    status: String
+}
+
+type IComUser {
+    phoneNumber: String!
+    role: String!
+    userId: ID!
+    username: String!
+}
+
+type ICommentResponse {
+    _id: ID!
+    createdAt: DateTime
+    message: String
+    updatedAt: DateTime
+    username: String
+}
+
+type IFileResponse {
+    key: String
+    type: IPictureType
+    url: String
+}
+
+type IHousemateResponse {
+    _id: ID!
+    city: String!
+    country: String
+    createdAt: DateTime!
+    description: String
+    email: String!
+    firstName: String!
+    isActive: Boolean!
+    lastName: String!
+    phoneNumber: String!
+    pictures: [IPictureType]
+    season: ISeasonResponse!
+    socials: [ISocials]
+    status: IHousemateStatusEnum
+    updatedAt: DateTime!
+}
+
+type IHousemateTwoResponse {
+    _id: ID!
+    city: String!
+    country: String
+    createdAt: DateTime!
+    description: String
+    email: String!
+    firstName: String!
+    isActive: Boolean!
+    lastName: String!
+    phoneNumber: String!
+    pictures: [IPictureType]
+    season: [ISeasonResponse]!
+    socials: [ISocials]
+    status: IHousemateStatusEnum
+    updatedAt: DateTime!
+}
+
+type ILiveDocsResponse {
+    _id: String
+    description: String
+    isLive: Boolean
+    title: String
+}
+
+type ILiveStreamResponse {
+    docs: [ILiveDocsResponse]
+    pageInfo: PageInfo
+}
+
+type ILoginRes {
+    error: Boolean!
+    message: String!
+    userId: ID
+}
+
+type IMobileResponse {
+    accessToken: String
+    error: Boolean!
+    message: String!
+    stage: String
+    userId: String
+    username: String
+}
+
+type IPaymentResponse {
+    publicKey: String
+    ref: String
+}
+
+type IPermission {
+    _id: ID!
+    description: String
+    disable: Boolean
+    title: String
+}
+
+type IPictureType {
+    key: String
+    type: IPictureTypeEnum
+    url: String
+}
+
+type IPricingResponse {
+    _id: ID!
+    amount: Float
+    createdAt: DateTime
+    disable: Boolean
+    discount: Float
+    duration: Int
+    seasonId: ID
+    unit: UnitEnum
+    updatedAt: DateTime
+}
+
+type IPublishQuestionResponse {
+    _id: ID!
+    amount: Float
+    createdAt: DateTime
+    endDate: DateTime
+    options: [String!]
+    published: Boolean
+    question: String!
+    startDate: DateTime
+    updatedAt: DateTime
+}
+
+type IQuestionResponse {
+    _id: ID!
+    amount: Float
+    answer: String!
+    createdAt: DateTime!
+    disabled: Boolean!
+    options: [String]!
+    published: Boolean!
+    question: String!
+    seasonId: ID!
+    updatedAt: DateTime!
+}
+
+type IReactionRes {
+    reaction: IReaction
+    username: String
+}
+
+type IReactionType {
+    reactionType: IReactionEnum
+    user: String
+}
+
+type IResponse {
+    accessToken: String
+    error: Boolean!
+    message: String!
+    stage: String
+    userId: String
+    username: String
+}
+
+type ISeasonResponse {
+    _id: ID!
+    createdAt: DateTime
+    description: String
+    isActive: Boolean
+    slug: String
+    subTitle: String
+    title: String
+    updatedAt: DateTime
+}
+
+type ISeasonVideoResponse {
+    UpdatedAt: DateTime
+    _id: ID
+    createdAt: DateTime
+    dateProcessed: DateTime
+    description: String
+    isActive: Boolean
+    likes: Int
+    mediaProcessingStatus: ProcessingMediaStatus
+    rawVideoKey: String
+    reaction: IReactionType
+    seasonId: ID
+    signedUrl: String
+    thumbnailUrl: String
+    title: String
+    type: IVideoType
+    unlikes: Int
+}
+
+type ISocials {
+    type: ISocialsEnum
+    url: String
+}
+
+type IStaffResponse {
+    _id: ID!
+    createdAt: DateTime
+    email: String
+    isActive: Boolean
+    lastLogin: DateTime
+    phoneNumber: String
+    phoneVerified: Boolean
+    role: IRoleEnum
+    updatedAt: DateTime
+    username: String
+}
+
+type ISub {
+    createdAt: DateTime
+    seasonId: ID
+    type: String
+    updatedAt: DateTime
+    userId: ID
+}
+
+type ISubResponse {
+    _id: ID
+    amount: String
+    duration: Int
+    endDate: DateTime
+    seasonId: ID
+    startDate: DateTime
+    type: ISubTypeEnum
+    unit: UnitEnum
+    userId: ID
+}
+
+type ISubResponseFull {
+    _id: ID
+    amount: String
+    duration: Int
+    endDate: DateTime
+    paymentDetails: JSON
+    seasonDetails: JSON
+    startDate: DateTime
+    type: ISubTypeEnum
+    unit: UnitEnum
+    userId: ID
+}
+
+type IUser {
+    _id: ID!
+    createdAt: DateTime
+    firstName: String
+    isActive: Boolean!
+    lastLogin: DateTime
+    lastName: String
+    phoneNumber: String!
+    phoneVerified: Boolean!
+    profilePix: String
+    role: IRole
+    sub: ISub
+    updatedAt: DateTime
+    username: String!
+}
+
+type IVersionResponse {
+    createdAt: DateTime
+    forceUpdate: Boolean
+    minimumVersion: String
+    platform: PlatformEnum
+    updatedAt: DateTime
+    version: String
+}
+
+type InvitedUser {
+    _id: ID
+    createdAt: DateTime
+    disable: Boolean
+    email: String
+    invitedBy: ID
+    permission: [String]
+    phoneNumber: String
+    role: IRole2
+    updatedAt: DateTime
+    username: String
+}
+
+type LiveCommentResponse {
+    _id: ID
+    createdAt: DateTime
+    message: String
+    streamId: ID
+    updatedAt: DateTime
+    username: String
+}
+
+type LoveHate {
+    seasonId: ID
+    seasonTitle: String
+    totalHate: Int
+    totalLove: Int
+}
+
+type LoveHateEpisode {
+    episodeId: ID
+    episodeTitle: String
+    totalHate: Int
+    totalLove: Int
+}
+
+type MediaStatus {
+    name: String
+    progress: Int
+    quality: String
+}
+
+type Mutation {
+    CheckPassword2FA(password: String!): Boolean
+    EvictHousemate(housemateId: ID!): String!
+    InitializePayment(pricingId: ID!, seasonId: ID!): IPaymentResponse
+    SuperAdminConfiguration(inputUrl: String!): String
+    UnpublishQuestion(questionId: ID): String
+    _: Boolean
+    addComment(data: createCommentInput!): CommentResponse!
+    addHousemate(data: createHousemateInput!): String!
+    addLiveComment(data: ILiveCommentInput!): CommentResponse!
+    addPricing(data: IPricingInput!): String!
+    addQuestion(data: createQuestionInput!): String!
+    addReply(data: IReplyInput): ReplyResponse!
+    addSeason(data: createSeasonInput!): String!
+    addSubscription(data: JSON!): String!
+    assignPermissionGroupToUser(permissionGroupId: ID!, userId: ID!): String!
+    completeInvite(data: ICompleteInvite!): String!
+    completeResetPassword(otp: String!, password: String!, userId: ID!): String!
+    coupleHousemates(housemateId1: ID!, housemateId2: ID!, seasonId: ID!): String!
+    createLiveStream(data: IStreamInput!): ID!
+    createOrUpdateAppVersion(data: IAppVersionInput): IVersionResponse
+    createPermissionGroup(description: String!, permissions: [ID!], title: String!): String!
+    deleteUser: String
+    disableOrEnableHousemate(housemateId: ID!, isActive: Boolean!): String
+    disableOrEnableSeason(isActive: Boolean!, seasonId: ID!): String
+    disableOrEnableUser(isActive: Boolean!, userId: ID!): String
+    dislikeComment(commentId: String): CommentResponse!
+    dislikeReply(replyId: String): ReplyResponse!
+    dislikeVideo(videoId: String): ISeasonVideoResponse!
+    enableOrDisableQuestion(disabled: Boolean, questionId: ID!): String
+    likeComment(commentId: String): CommentResponse!
+    likeReply(replyId: String): ReplyResponse!
+    likeVideo(videoId: String): ISeasonVideoResponse!
+    logOut: String!
+    mobileLogin(otp: String!, userId: ID!): IMobileResponse!
+    mobilePasswordLogin(password: String!, usernameOrPhoneNumber: String!): IMobileResponse
+    playGame(answer: String!, questionId: ID!): String!
+    processUploadVideo(data: IVideoUpload): String!
+    publishOrUnpublishQuestion(endDate: DateTime, publish: Boolean, questionId: ID, startDate: DateTime): String
+    requestFileUploadMobile(fileType: fileEnumImages): ID!
+    resendInvite(inviteId: String): String!
+    resendOtp(userId: String!): OtpResTime!
+    resetPassword(channel: OtpChannel!, emailOrPhone: String!): ILoginRes!
+    retryVideoProcessing(videoId: String!): String!
+    sendInvite(data: InviteInput!): String!
+    startLiveStream(streamId: ID!): String
+    stopLiveStream(streamId: ID!): String
+    unCoupleHousemates(coupleId: ID!): String!
+    unDislikeComment(commentId: String): CommentResponse!
+    unDislikeReply(replyId: String): ReplyResponse!
+    unDislikeVideo(videoId: String): ISeasonVideoResponse!
+    unlikeComment(commentId: String): CommentResponse!
+    unlikeReply(replyId: String): ReplyResponse!
+    unlikeVideo(videoId: String): ISeasonVideoResponse!
+    updateHousemate(data: updateHousemateInput): String!
+    updateHousemateEvictionStatus(housemateId: ID!, status: IHousemateStatusEnum): String!
+    updatePermissionGroup(descriptions: String, permissionGroupId: ID!, permissions: [String], title: String): String!
+    updatePricing(data: IUpdatePricingInput): String!
+    updateQuestion(data: updateQuestionInput): String!
+    updateSeason(description: String, seasonId: ID!, subTitle: String, title: String): String!
+    updateUser(data: updateUserInput): String!
+    updateUserRoleAndPermission(permissions: [String]!, role: String, userId: ID!): String!
+    userLogin(data: ILogin!): IResponse!
+    userRegistration(data: createUserInput!): ILoginRes!
+    verifyLoginOtp(otp: String!, userId: ID!): IResponse
+    voteHousemate(housemateId: String, seasonId: String): String!
+}
+
+type MyWinningResponse {
+    answer: String
+    questionId: ID
+    seasonId: ID
+    userId: ID
+    winner: IWinner
+}
+
+type OtpResTime {
+    error: Boolean
+    message: String!
+    time: Int
+}
+
+type PageInfo {
+    hasNextPage: Boolean
+    hasPrevPage: Boolean
+    nextPage: Int
+    prevPage: Int
+    totalDocs: Int
+    totalPages: Int
+}
+
+type PaginatedComments {
+    docs: [CommentResponse]
+    pageInfo: PageInfo
+}
+
+type PaginatedReplies {
+    docs: [ReplyResponse]
+    pageInfo: PageInfo
+}
+
+type PaginatedVideosResult {
+    docs: [ISeasonVideoResponse]
+    pageInfo: PageInfo
+}
+
+type Payment {
+    statuses: JSON
+    totalIncome: JSON
+    usedFor: String
+}
+
+type PaymentStatus {
+    count: Int
+    status: String
+    totalAmount: JSON
+}
+
+type PermissionGroup {
+    _id: ID!
+    createdAt: DateTime
+    description: String!
+    disable: Boolean!
+    permissions: [IPermission!]!
+    title: String!
+    updatedAt: DateTime
+}
+
+type Query {
+    DashboardStatistics: StatisticsResult
+    GetMediaLiveURL: String!
+    GetMediaStatus(mediaId: ID!, type: IMediaType!): MediaStatus
+    RetrieveCurrentLiveStream: String
+    RetrieveCurrentLiveStreamMobile: String
+    SeasonSpecificStatistics(seasonId: ID!): JSON
+    _: Boolean
+    getAllComments(Limit: Int, page: Int, videoId: ID!): PaginatedComments
+    getAllCouples(seasonId: ID!): JSON
+    getAllDefaultPermissions: [IPermission]
+    getAllFreemiumSeasonsVideo(Limit: Int, page: Int, seasonId: ID!): PaginatedVideosResult
+    getAllHousemates: [IHousemateTwoResponse]!
+    getAllInvitedMember: JSON
+    getAllLiveComments: [LiveCommentResponse]
+    getAllLiveStreams(limit: Int, page: Int): ILiveStreamResponse
+    getAllPermissionGroups: [PermissionGroup]
+    getAllPremiumSeasonsVideo(Limit: Int, page: Int, seasonId: ID!): PaginatedVideosResult
+    getAllQuestions(seasonId: ID!): [IQuestionResponse]
+    getAllReplies(commentId: ID!, limit: Int, page: Int): PaginatedReplies
+    getAllSeasons: [ISeasonResponse]!
+    getAllSeasonsHousemates(seasonId: ID!, status: IHousemateStatusEnum): [IHousemateResponse]
+    getAllSeasonsVideo(limit: Int, page: Int, seasonId: ID!, status: ProcessingMediaStatus): PaginatedVideosResult
+    getAllSeasonsVotes(seasonId: ID!): [VoteResponse]
+    getAllStaff(role: IRoleEnum): JSON
+    getAllSubscriptions(seasonId: ID!): [ISubResponse]
+    getAllVersion: [IVersionResponse]
+    getCommentById(commentId: ID!): Comment
+    getCoupleById(coupleId: ID!): JSON
+    getCurrentAppVersion(platform: PlatformEnum): IVersionResponse
+    getCurrentSeasonHousemate: [IHousemateResponse]
+    getGameWinner(questionId: ID, seasonId: ID!): GameResultResponse
+    getHousemateById(housemateId: ID!): IHousemateResponse
+    getHousematePictures(housemateId: ID!): [IFileResponse]
+    getMySeasonSubscription(seasonId: ID): [ISubResponse]
+    getPermissionGroupById(permissionGroupId: ID!): PermissionGroup
+    getPricingById(pricingId: ID!): IPricingResponse
+    getPricingBySeason(seasonId: ID!): [IPricingResponse]
+    getPricingChangeLogs(limit: Int, page: Int, seasonId: ID!): JSON
+    getPublishedQuestions: IPublishQuestionResponse
+    getPublishedQuestionsDashboard(seasonId: ID!): [IPublishQuestionResponse]
+    getQuestionById(questionId: ID!): IQuestionResponse
+    getReactionForComment(commentId: ID!): IReactionRes
+    getReactionForReply(replyId: ID!): IReactionRes
+    getReactionForVideo(videoId: ID!): IReactionRes
+    getSeasonById(seasonId: ID!): ISeasonResponse
+    getSingleFile(fileId: ID!): myFiles
+    getSingleHousemateVotes(housemateId: ID!, seasonId: ID!): VoteResponse
+    getSubscriptionById(subId: ID!): ISubResponse
+    getUserById(userId: ID!): JSON
+    getUserProfile: IUser!
+    getVideoById(videoId: ID!): ISeasonVideoResponse
+    getVideoByIdDashboard(videoId: ID!): ISeasonVideoResponse
+    gettingAllMySubHistory: [ISubResponseFull]
+    myWinnings: MyWinningResponse
+    requestFileUpload(fileType: fileEnum, uploadFor: IUploadFor, userId: ID!): ID!
+    verifyTransaction(paymentRef: ID!): String!
+}
+
+type ReplyResponse {
+    _id: ID
+    createdAt: DateTime
+    likes: Int
+    message: String
+    reaction: IReaction
+    replyToUsername: String
+    unlikes: Int
+    updatedAt: DateTime
+    userId: ID
+    username: String
+}
+
+type StatisticsData {
+    housemate: [Housemate]
+    loveAndHateCount: [LoveHate]
+    loveAndHavePerEpisode: [LoveHateEpisode]
+    payment: [Payment]
+    totalCouples: TotalCouples
+    totalCouplesPerSeason: [TotalCouplesPerSeason]
+    userRoles: [UserRole]
+    videosUpload: [VideoUpload]
+    voteCasted: [Vote]
+}
+
+type StatisticsResult {
+    data: StatisticsData
+    error: String
+    message: String
+}
+
+type Subscription {
+    _: Boolean
+}
+
+type TotalCouples {
+    total: Int
+    type: String
+}
+
+type TotalCouplesPerSeason {
+    seasonId: ID
+    totalCouples: Int
+    totalVotes: Int
+    type: String
+}
+
+type User {
+    _id: ID
+    email: String
+    firstName: String
+    isActive: Boolean
+    lastLogin: DateTime
+    lastName: String
+    permissionGroups: [PermissionGroup]
+    phoneNumber: String
+    profilePix: String
+    role: String
+    username: String
+}
+
+type UserRole {
+    total: Int
+    type: String
+}
+
+type VideoUpload {
+    total: Int
+    type: String
+}
+
+type Vote {
+    date: String
+    seasons: [VoteSeason]
+    totalVotes: Int
+}
+
+type VoteResponse {
+    createdAt: DateTime
+    firstName: String
+    housemateId: ID
+    lastName: String
+    totalVotes: Int
+    updatedAt: DateTime
+}
+
+type VoteSeason {
+    seasonId: ID
+    totalVotes: Int
+}
+
+type myFiles {
+    _id: ID
+    createdAt: DateTime
+    fileUrl: String
+    key: String
+    type: String
+    updatedAt: DateTime
+    uploadFor: IUploadFor
+    uploaded: Boolean
+    userId: ID
+}
+
+type requestFileUpload {
+    _id: ID!
+    fields: requestFileUploadFields!
+    url: String!
+}
+
+type requestFileUploadFields {
+    Policy: String!
+    XAmzAlgorithm: String!
+    XAmzCredential: String!
+    XAmzDate: String!
+    XAmzSignature: String!
+    acl: String!
+    bucket: String!
+    key: String!
+}
+
+enum IGender {
+    female
+    male
+}
+
+enum IHousemateStatusEnum {
+    evicted
+    in_housemate
+    up_for_eviction
+    winner
+}
+
+enum IMediaType {
+    high
+    low
+    medium
+}
+
+enum IPictureTypeEnum {
+    landscape
+    portrait
+}
+
+enum IReaction {
+    dislike
+    like
+    neutral
+    undislike
+    unlike
+}
+
+enum IReactionEnum {
+    dislike
+    hate
+    like
+    neutral
+    undislike
+    unlike
+}
+
+enum IRole {
+    admin
+    housemate
+    staff
+    user
+}
+
+enum IRole2 {
+    admin
+    staff
+}
+
+enum IRoleEnum {
+    admin
+    staff
+    user
+}
+
+enum IRoleType {
+    admin
+    staff
+}
+
+enum ISocialsEnum {
+    instagram
+    tiktok
+    twitter
+}
+
+enum ISubTypeEnum {
+    freemium
+    premium
+}
+
+enum IUploadFor {
+    feature_video
+    housemate_pix
+    profile_pix
+}
+
+enum IVideoType {
+    freemium
+    premium
+}
+
+enum IWinner {
+    participant
+    winner
+}
+
+enum OtpChannel {
+    email
+    phone
+}
+
+enum PlatformEnum {
+    android
+    ios
+}
+
+enum ProcessingMediaStatus {
+    canceled
+    failed
+    pending
+    processed
+    processing
+    queued
+}
+
+enum UnitEnum {
+    day
+    hour
+    min
+    month
+    week
+    year
+}
+
+enum fileEnum {
+    gif
+    jpeg
+    jpg
+    mov
+    mp3
+    mp4
+    pdf
+    png
+    vmv
+    xls
+    xlsx
+}
+
+enum fileEnumImages {
+    jpeg
+    jpg
+    png
+}
+
+enum gender {
+    female
+    male
+}
+
+scalar AccountNumber
+
+scalar BigInt
+
+scalar Byte
+
+scalar CountryCode
+
+scalar Cuid
+
+scalar Currency
+
+scalar DID
+
+scalar Date
+
+scalar DateTime
+
+scalar DateTimeISO
+
+scalar DeweyDecimal
+
+scalar Duration
+
+scalar EmailAddress
+
+scalar GUID
+
+scalar HSL
+
+scalar HSLA
+
+scalar HexColorCode
+
+scalar Hexadecimal
+
+scalar IBAN
+
+scalar IP
+
+scalar IPCPatent
+
+scalar IPv4
+
+scalar IPv6
+
+scalar ISBN
+
+scalar ISO8601Duration
+
+scalar JSON
+
+scalar JSONObject
+
+scalar JWT
+
+scalar LCCSubclass
+
+scalar Latitude
+
+scalar LocalDate
+
+scalar LocalDateTime
+
+scalar LocalEndTime
+
+scalar LocalTime
+
+scalar Locale
+
+scalar Long
+
+scalar Longitude
+
+scalar MAC
+
+scalar NegativeFloat
+
+scalar NegativeInt
+
+scalar NonEmptyString
+
+scalar NonNegativeFloat
+
+scalar NonNegativeInt
+
+scalar NonPositiveFloat
+
+scalar NonPositiveInt
+
+scalar ObjectID
+
+scalar PhoneNumber
+
+scalar Port
+
+scalar PositiveFloat
+
+scalar PositiveInt
+
+scalar PostalCode
+
+scalar RGB
+
+scalar RGBA
+
+scalar RoutingNumber
+
+scalar SESSN
+
+scalar SafeInt
+
+scalar SemVer
+
+scalar Time
+
+scalar TimeZone
+
+scalar Timestamp
+
+scalar URL
+
+scalar USCurrency
+
+scalar UUID
+
+scalar UnsignedFloat
+
+scalar UnsignedInt
+
+scalar UtcOffset
+
+scalar Void
+
+input IAppVersionInput {
+    forceUpdate: Boolean
+    minimumVersion: String
+    platform: PlatformEnum
+    version: String
+}
+
+input ICompleteInvite {
+    firstName: String!
+    inviteId: String!
+    lastName: String!
+    otp: String!
+    password: String!
+    phoneNumber: String!
+    username: String!
+}
+
+input ILiveCommentInput {
+    message: String!
+}
+
+input ILogin {
+    password: String!
+    usernameOrPhoneNumber: String!
+}
+
+input IPictureTypeInput {
+    key: String
+    type: IPictureTypeEnum
+    url: String
+}
+
+input IPicturesInput {
+    key: String
+    type: IPictureTypeEnum
+}
+
+input IPricingInput {
+    amount: Float!
+    discount: Float!
+    duration: Int!
+    seasonId: ID!
+    unit: UnitEnum!
+}
+
+input IReplyInput {
+    commentId: ID
+    message: String!
+    replyId: ID
+}
+
+input ISocial {
+    type: ISocialsEnum
+    url: String
+}
+
+input IStreamInput {
+    description: String!
+    seasonId: ID!
+    title: String!
+}
+
+input IUpdatePricingInput {
+    amount: Float
+    discount: Float
+    duration: Int
+    pricingId: ID!
+    unit: UnitEnum
+}
+
+input IVideoUpload {
+    description: String
+    rawVideoKey: [String]
+    seasonId: ID
+    title: String
+    type: IVideoType
+}
+
+input InviteInput {
+    email: String!
+    permissionGroups: [String]
+    role: IRoleType!
+}
+
+input createCommentInput {
+    message: String!
+    videoId: ID!
+}
+
+input createHousemateInput {
+    city: String!
+    country: String!
+    description: String!
+    email: String!
+    firstName: String!
+    lastName: String!
+    phoneNumber: String!
+    pictures: [IPictureTypeInput]
+    seasonId: ID!
+    socials: [ISocial]
+}
+
+input createQuestionInput {
+    amount: Float
+    answer: String!
+    options: [String]!
+    question: String!
+    seasonId: ID!
+}
+
+input createSeasonInput {
+    description: String!
+    subTitle: String
+    title: String!
+}
+
+input createUserInput {
+    countryCode: String!
+    password: String!
+    phoneNumber: String!
+    username: String!
+}
+
+input updateHousemateInput {
+    city: String
+    country: String
+    description: String
+    email: String
+    firstName: String
+    housemateId: ID!
+    lastName: String
+    phoneNumber: String
+    pictures: [IPictureTypeInput]
+    seasonId: ID!
+    socials: [ISocial]
+}
+
+input updateQuestionInput {
+    amount: Float
+    answer: String
+    options: [String]
+    question: String
+    questionId: ID!
+    seasonId: ID!
+}
+
+input updateSeasonInput {
+    description: String!
+    seasonId: ID!
+    title: String!
+}
+
+input updateUserInput {
+    email: String
+    firstName: String
+    lastName: String
+    profilePix: String
+    userId: ID!
+    username: String
+}
